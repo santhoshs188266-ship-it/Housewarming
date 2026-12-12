@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24130d">
+  <title>புதுமனை புகுவிழா அழைப்பிதழ்</title>
+  <style>
+    :root {
+      --wood1:#3b160c; --wood2:#6f2d14; --wood3:#a64c20;
+      --gold:#e7bd68; --cream:#fff3d9; --ink:#44251a;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--cream);
+      font-family: "Noto Serif Tamil", "Latha", "Nirmala UI", serif;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(255,191,92,.16), transparent 45%),
+        linear-gradient(135deg,#160d0a,#392017 55%,#120b09);
+      display:grid; place-items:center; padding:22px 14px 34px;
+    }
+    .page { width:min(100%, 470px); text-align:center; }
+    .eyebrow { color:#e8c987; letter-spacing:.12em; font-size:.78rem; margin-bottom:12px; }
+    h1 { font-size:clamp(1.4rem,5vw,2rem); line-height:1.5; margin:0 0 8px; }
+    .sub { color:#e6cfaa; margin:0 0 22px; font-size:.95rem; }
+    .stage {
+      position:relative; height:min(66vh,620px); min-height:440px;
+      border:7px solid #6a351d; border-radius:10px;
+      padding:12px; background:linear-gradient(90deg,#2a120d,#8a4828,#2a120d);
+      box-shadow:0 20px 55px #0009, inset 0 0 0 2px #d5a65c;
+      perspective:1400px; overflow:hidden;
+    }
+    .arch {
+      position:absolute; inset:12px; border:5px solid #c28b42; border-bottom-width:12px;
+      border-radius:150px 150px 4px 4px / 90px 90px 4px 4px;
+      background:linear-gradient(180deg,#f8d58b,#f3a847 55%,#8b401a);
+      box-shadow:inset 0 0 40px #5b240d99;
+      display:flex; align-items:center; justify-content:center; padding:24px 18px;
+    }
+    .inside {
+      width:100%; max-width:300px; color:#482517;
+      background:rgba(255,246,220,.91); border:1px solid #c99a50;
+      padding:24px 18px; box-shadow:0 8px 25px #4b210b66;
+      transform:translateY(8px);
+    }
+    .inside .small { font-size:.78rem; color:#82502c; }
+    .inside h2 { font-size:1.55rem; line-height:1.5; margin:8px 0; color:#683019; }
+    .inside p { line-height:1.8; margin:7px 0; font-size:.95rem; }
+    .seal { width:64px;height:64px;border-radius:50%; margin:14px auto 4px;
+      display:grid;place-items:center;border:2px solid #a66b27;color:#754018;
+      background:radial-gradient(circle,#ffe4a0,#d89a36);font-weight:bold;font-size:1.1rem; }
+    .door {
+      position:absolute; inset:12px; z-index:3; display:flex; gap:3px;
+      border:5px solid #c18a43; border-bottom-width:12px;
+      border-radius:145px 145px 3px 3px / 85px 85px 3px 3px;
+      transform-style:preserve-3d; pointer-events:none;
+    }
+    .leaf {
+      position:relative; width:50%; height:100%; transform-style:preserve-3d;
+      background:
+        repeating-linear-gradient(90deg,transparent 0 9px,#1d0c08aa 10px,#d18a43 12px,#4c1d0e 17px,transparent 20px 38px),
+        linear-gradient(90deg,#3a160c,#9b481e 22%,#5b220f 50%,#a45122 76%,#32120a);
+      border:7px ridge #b47735; box-shadow:inset 0 0 20px #1c0908, 0 0 18px #0008;
+      transition:transform 1.65s cubic-bezier(.2,.75,.15,1);
+      backface-visibility:hidden;
+    }
+    .leaf.left { transform-origin:left center; border-radius:125px 0 0 0; }
+    .leaf.right { transform-origin:right center; border-radius:0 125px 0 0; }
+    .panel-grid { position:absolute; inset:12% 13%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr); gap:9px; }
+    .panel { border:5px ridge #c17b34; background:linear-gradient(135deg,#a95121,#5a200e 65%,#9c481b); box-shadow:inset 0 0 12px #210b05; position:relative; }
+    .panel:after { content:"✦"; color:#f5c56b; text-shadow:0 1px 4px #3a1205; position:absolute; inset:0; display:grid;place-items:center;font-size:1.1rem; }
+    .knob { position:absolute; top:51%; width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff0a7,#b87522 60%,#60310e); box-shadow:0 0 0 3px #2b120b; }
+    .left .knob { right:10px; } .right .knob { left:10px; }
+    .door.open .left { transform:rotateY(-112deg); }
+    .door.open .right { transform:rotateY(112deg); }
+    .door-tag {
+      position:absolute; z-index:4; left:50%; bottom:9%; transform:translateX(-50%);
+      width:min(76%,280px); padding:16px 12px 13px; color:#55301e;
+      background:linear-gradient(145deg,#fff8e9,#e8d2ac);
+      border:1px solid #c89b5b; box-shadow:0 7px 16px #170906aa;
+      transition:opacity .35s, transform .65s; pointer-events:none;
+    }
+    .door-tag:before { content:""; display:block; width:9px;height:9px;border-radius:50%;background:#b67a30;margin:-9px auto 8px; }
+    .door-tag strong { display:block; font-size:1.12rem; line-height:1.6; }
+    .door.open .door-tag { opacity:0; transform:translate(-50%,35px); }
+    .hint { margin:18px 0 0; color:#f4d99f; font-size:.9rem; }
+    .open-btn, .map-btn {
+      border:1px solid #e5bd6c; border-radius:30px; padding:12px 22px;
+      background:linear-gradient(135deg,#f0ce83,#b9782d); color:#35180c;
+      font:inherit; font-weight:bold; cursor:pointer; margin-top:12px;
+      box-shadow:0 5px 15px #0005;
+    }
+    .details { display:none; margin-top:24px; padding:22px 18px; color:var(--ink);
+      background:linear-gradient(145deg,#fff8e9,#f0dfbf); border:2px solid #c99b58;
+      box-shadow:0 12px 35px #0007; line-height:1.9; }
+    .details.show { display:block; animation:rise .8s ease both; }
+    @keyframes rise { from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:none} }
+    .details h2 { color:#773a1d; font-size:1.5rem; margin:0 0 8px; }
+    .details .names { font-size:1.25rem; font-weight:bold; color:#71371c; }
+    .rule { width:70px; height:2px; background:#bd8a42; margin:12px auto; }
+    .detail-line { margin:9px 0; }
+    .foot { margin-top:18px; color:#d9bd8a; font-size:.76rem; }
+    @media(max-width:360px) { .stage{min-height:400px}.inside{padding:18px 12px}.panel-grid{gap:5px}.panel{border-width:3px} }
+    @media(prefers-reduced-motion:reduce) { .leaf,.door-tag{transition:none} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">✦ இனிய இல்லறத் தொடக்கம் ✦</div>
+    <h1>புதுமனை புகுவிழா அழைப்பிதழ்</h1>
+    <p class="sub">எங்கள் இல்லத்தின் மகிழ்ச்சியான தருணத்தில் தங்களையும் அன்புடன் அழைக்கிறோம்</p>
+
+    <section class="stage" aria-label="அழைப்பிதழ் கதவு">
+      <div class="arch">
+        <div class="inside">
+          <div class="small">அன்புடன் வரவேற்கிறோம்</div>
+          <h2>நல்வரவு!</h2>
+          <div class="rule"></div>
+          <p>எங்கள் புதிய இல்லத்தின்<br>புதுமனை புகுவிழாவிற்கு<br>தங்களை அன்புடன் வரவேற்கிறோம்.</p>
+          <div class="small">உங்கள் வருகையே எங்கள் மகிழ்ச்சி</div>
+          <div class="seal" id="insideInitials">எங்கள்<br>இல்லம்</div>
+        </div>
+      </div>
+      <div class="door" id="door">
+        <div class="leaf left">
+          <div class="panel-grid"><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i></div>
+          <span class="knob"></span>
+        </div>
+        <div class="leaf right">
+          <div class="panel-grid"><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i><i class="panel"></i></div>
+          <span class="knob"></span>
+        </div>
+      </div>
+      <div class="door-tag">
+        <div class="small">அன்புடன் குடும்பத்தினர்</div>
+        <strong id="tagNames">குடும்பத்தினர் பெயர்கள்</strong>
+        <div class="seal" id="tagInitials">இனிய<br>இல்லம்</div>
+        <div class="small">உள்ளே செல்லத் தொடவும்</div>
+      </div>
+    </section>
+
+    <p class="hint" id="hint">கதவைத் திறக்க கீழே தொடவும்</p>
+    <button class="open-btn" id="openBtn" type="button">கதவைத் திறக்கவும் ✨</button>
+
+    <section class="details" id="details">
+      <div>✦ ஓம் கணபதியே துணை ✦</div>
+      <h2>புதுமனை புகுவிழா</h2>
+      <p>எங்கள் புதிய இல்லத்தின் நன்னாளில் தாங்களும் குடும்பத்தினரும் வருகை தந்து சிறப்பிக்குமாறு அன்புடன் அழைக்கிறோம்.</p>
+      <div class="rule"></div>
+      <div class="names" id="detailNames">குடும்பத்தினர் பெயர்கள்</div>
+      <p class="detail-line"><strong>நாள்:</strong> <span id="eventDate">தேதி குறிப்பிடவும்</span></p>
+      <p class="detail-line"><strong>நேரம்:</strong> <span id="eventTime">நேரம் குறிப்பிடவும்</span></p>
+      <p class="detail-line"><strong>இடம்:</strong><br><span id="eventPlace">முழு முகவரியை இங்கே குறிப்பிடவும்</span></p>
+      <p>தங்கள் வருகையையும் வாழ்த்துகளையும் அன்புடன் எதிர்நோக்குகிறோம்.</p>
+      <p><strong>அன்புடன்,<br><span id="hostNames">குடும்பத்தினர்</span></strong></p>
+      <a class="map-btn" id="mapLink" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none">வழித்தடம் பார்க்க</a>
+    </section>
+    <div class="foot">அன்புடன் அழைக்கிறோம் • உங்கள் வருகையே எங்கள் மகிழ்ச்சி</div>
+  </main>
+
+  <script>
+    /*
+      உங்கள் விவரங்களை இங்கே மாற்றவும்.
+      தமிழ் எழுத்துக்களை அப்படியே உள்ளிடலாம்.
+      Google Maps link இல்லையெனில் mapUrl-ஐ காலியாக விடவும்.
+    */
+    const invitation = {
+      familyNames: "குடும்பத்தினர் பெயர்கள்",
+      initials: "இனிய\\nஇல்லம்",
+      date: "தேதி குறிப்பிடவும்",
+      time: "நேரம் குறிப்பிடவும்",
+      place: "முழு முகவரியை இங்கே குறிப்பிடவும்",
+      hosts: "குடும்பத்தினர்",
+      mapUrl: ""
+    };
+
+    const setText = (id, value) => {
+      document.getElementById(id).textContent = value;
+    };
+    setText("tagNames", invitation.familyNames);
+    setText("detailNames", invitation.familyNames);
+    setText("hostNames", invitation.hosts);
+    setText("eventDate", invitation.date);
+    setText("eventTime", invitation.time);
+    setText("eventPlace", invitation.place);
+    setText("tagInitials", invitation.initials);
+    setText("insideInitials", invitation.initials);
+
+    if (invitation.mapUrl.trim()) {
+      const map = document.getElementById("mapLink");
+      map.href = invitation.mapUrl;
+      map.style.display = "inline-block";
+    }
+
+    const door = document.getElementById("door");
+    const details = document.getElementById("details");
+    const button = document.getElementById("openBtn");
+    const hint = document.getElementById("hint");
+    let opened = false;
+
+    function openInvitation() {
+      if (opened) {
+        details.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      opened = true;
+      door.classList.add("open");
+      button.textContent = "அழைப்பிதழைப் பார்க்கவும்";
+      hint.textContent = "வரவேற்கிறோம்! உங்கள் அழைப்பிதழ் திறக்கப்படுகிறது…";
+      window.setTimeout(() => {
+        details.classList.add("show");
+        hint.textContent = "எங்கள் விழாவில் தங்களையும் அன்புடன் எதிர்பார்க்கிறோம்.";
+        details.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 1450);
+    }
+    button.addEventListener("click", openInvitation);
+    door.addEventListener("click", openInvitation);
+    document.querySelector(".stage").addEventListener("click", openInvitation);
+  </script>
+</body>
+</html>
